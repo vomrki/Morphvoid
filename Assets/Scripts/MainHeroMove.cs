@@ -9,13 +9,12 @@ public class MainHeroMove : MonoBehaviour
 
     private float _speed = 5f;
 
-    public Sprite walk;
-
-    public SpriteRenderer sr;
     public Animator animator;
     void Start()
     {
-        animator.enabled = true;
+        animator = GetComponent<Animator>();
+
+        animator.SetBool("isRunning", false);
     }
 
     void Update()
@@ -31,15 +30,14 @@ public class MainHeroMove : MonoBehaviour
     {
         if (_h != 0 || _v != 0)
         {
-            animator.enabled = false;
-            sr.sprite = walk;
+            animator.SetBool("isRunning", true);
 
             transform.Translate(Vector2.up * _speed * _v * Time.deltaTime);
             transform.Translate(Vector2.right * _speed * _h * Time.deltaTime);
         }
         else
         {
-            animator.enabled = true;
+            animator.SetBool("isRunning", false);
         }
     }
 
@@ -47,11 +45,11 @@ public class MainHeroMove : MonoBehaviour
     {
         if (_h > 0)
         {
-            transform.localScale = new Vector2(10, 10);
+            transform.localScale = new Vector2(6, 6);
         }
         else if (_h < 0)
         {
-            transform.localScale = new Vector2(-10, 10);
+            transform.localScale = new Vector2(-6, 6);
         }
     }
 

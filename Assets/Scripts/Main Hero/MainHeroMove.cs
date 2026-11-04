@@ -14,7 +14,7 @@ public class MainHeroMove : MonoBehaviour
     {
         animator = GetComponent<Animator>();
 
-        animator.SetBool("isRunning", false);
+        animator.SetBool("isRunning", false); //Изначально персонаж не бегает
     }
 
     void Update()
@@ -26,11 +26,12 @@ public class MainHeroMove : MonoBehaviour
         WhichSideToRotate();
     }
 
+    //Движение
     private void Move()
     {
         if (_h != 0 || _v != 0)
         {
-            animator.SetBool("isRunning", true);
+            animator.SetBool("isRunning", true); // Смена анимации
 
             transform.Translate(Vector2.up * _speed * _v * Time.deltaTime);
             transform.Translate(Vector2.right * _speed * _h * Time.deltaTime);
@@ -41,6 +42,7 @@ public class MainHeroMove : MonoBehaviour
         }
     }
 
+    //Смотреть вправо или влево?
     private void WhichSideToRotate()
     {
         if (_h > 0)

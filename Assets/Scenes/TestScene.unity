@@ -613,16 +613,16 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1151432533}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.264686, y: 0.48427472, z: 0.05440383}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.25378653, y: 0.054515183, z: 0.05440383}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1984505554}
   - {fileID: 116424196}
   - {fileID: 1844729596}
   - {fileID: 992284578}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2025568034}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1234028621
 GameObject:
@@ -636,6 +636,7 @@ GameObject:
   - component: {fileID: 1234028623}
   - component: {fileID: 1234028622}
   - component: {fileID: 1234028625}
+  - component: {fileID: 1234028628}
   - component: {fileID: 1234028627}
   - component: {fileID: 1234028626}
   m_Layer: 0
@@ -809,6 +810,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &1234028628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234028621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07d8ba56d67fce94889730d331684b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isShooting: 0
+  shootTargetPosition: {x: 0, y: 0}
+  shuriken: {fileID: 7653831177915664803, guid: 65112caf21b415744812eb7cb1dddac8, type: 3}
 --- !u!1 &1844729595
 GameObject:
   m_ObjectHideFlags: 0
@@ -1075,7 +1091,7 @@ GameObject:
   - component: {fileID: 2025568039}
   m_Layer: 0
   m_Name: TestLevel
-  m_TagString: Untagged
+  m_TagString: BG
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1144,7 +1160,8 @@ Transform:
   m_LocalPosition: {x: -0.004246652, y: 0.21169882, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1151432534}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &2025568035
@@ -1516,4 +1533,3 @@ SceneRoots:
   - {fileID: 1234028624}
   - {fileID: 2025568034}
   - {fileID: 152853990}
-  - {fileID: 1151432534}

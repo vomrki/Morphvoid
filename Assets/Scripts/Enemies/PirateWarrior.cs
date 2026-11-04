@@ -7,6 +7,7 @@ public class PirateWarrior : MonoBehaviour
     private GameObject hb;
     private HealthBar healthBar;
     private SpriteRenderer _sr;
+    private Animator _animator;
     private Coroutine _damageFlashCoroutine;
 
     [Header("Отбрасывание")]
@@ -15,8 +16,14 @@ public class PirateWarrior : MonoBehaviour
 
     private bool _isKnockedBack;
     public bool IsKnockedBack => _isKnockedBack;
+
+    public bool isDied = false;
     void Start()
     {
+        _animator = GetComponent<Animator>();
+        _animator.SetBool("isDieing", false);
+        isDied = false;
+
         _sr = GetComponent<SpriteRenderer>();
         hb = GameObject.FindGameObjectWithTag("HealthBar");
         healthBar = hb.GetComponent<HealthBar>();
@@ -27,7 +34,9 @@ public class PirateWarrior : MonoBehaviour
         //Разрушаем если здоровье = 0
         if (healthBar.Health() <= 0)
         {
-            Destroy(gameObject);
+            _animator.SetBool("isDieing", true);
+            isDied = true;
+            Destroy(gameObject, 0.84f);
         }
     }
 

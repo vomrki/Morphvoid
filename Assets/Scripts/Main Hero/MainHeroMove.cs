@@ -10,9 +10,11 @@ public class MainHeroMove : MonoBehaviour
     private float _speed = 5f;
 
     public Animator animator;
+    private MainHeroHealth _health;
     void Start()
     {
         animator = GetComponent<Animator>();
+        _health = GetComponent<MainHeroHealth>();
 
         animator.SetBool("isRunning", false); //Изначально персонаж не бегает
     }
@@ -29,6 +31,9 @@ public class MainHeroMove : MonoBehaviour
     //Движение
     private void Move()
     {
+        if (_health.IsKnockedBack)
+            return;
+
         if (_h != 0 || _v != 0)
         {
             animator.SetBool("isRunning", true); // Смена анимации

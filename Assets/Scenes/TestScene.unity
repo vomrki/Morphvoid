@@ -1384,6 +1384,8 @@ MonoBehaviour:
   _halfHeart: {fileID: 1212699424, guid: f7b9beb3cf4f72e478c331bd1ca9eef7, type: 3}
   _knockbackDistance: 0.5
   _knockbackDuration: 0.15
+  animator: {fileID: 0}
+  _isDied: 0
 --- !u!1 &1283275576
 GameObject:
   m_ObjectHideFlags: 0
@@ -1796,6 +1798,7 @@ GameObject:
   - component: {fileID: 1893462843}
   - component: {fileID: 1893462846}
   - component: {fileID: 1893462847}
+  - component: {fileID: 1893462848}
   m_Layer: 0
   m_Name: Pirate warrior
   m_TagString: Enemy
@@ -1858,7 +1861,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
-  m_Sprite: {fileID: 689289359, guid: d8aaa27a5494a8e47a471b082465703d, type: 3}
+  m_Sprite: {fileID: 2114074007, guid: ce13ef2eb72945d4d850bf4eae18527a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1933,6 +1936,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41851ec378c0aec4a8acae86c9283863, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!95 &1893462848
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1893462842}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4f83a3200342a724d8011b414367e37b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1984505553
 GameObject:
   m_ObjectHideFlags: 0

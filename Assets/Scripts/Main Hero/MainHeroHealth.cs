@@ -28,14 +28,19 @@ public class MainHeroHealth : MonoBehaviour
     private float _nextDamageTime;
     private SpriteRenderer _sr;
     private Coroutine _damageFlashCoroutine;
+    public Animator animator;
+
+    public bool _isDied = false;
 
     private void Start()
     {
         _sr = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
 
         _currentHealth = _maxHealth; // В начале игры всегда полное здоровье
         _healthPerHeart = _maxHealth / _hearts.Length;
 
+        animator.SetBool("isDieing", false);
         UpdateHealthBar();
     }
 
@@ -55,6 +60,7 @@ public class MainHeroHealth : MonoBehaviour
     //Получение урона
     public void TakeDamage(int damage, Vector2 direction)
     {
+        if (_isDied) return;
         _currentHealth = Mathf.Max(_currentHealth - damage, 0);
 
         UpdateHealthBar();
@@ -65,10 +71,23 @@ public class MainHeroHealth : MonoBehaviour
             StopCoroutine(_damageFlashCoroutine);
         }
 
-        _damageFlashCoroutine = StartCoroutine(DamageFlash());//Делаем героя на время прозрачным
 
         if (_currentHealth == 0)
-            Destroy(gameObject);
+        {
+            _isDied = true;
+
+            Color color = _sr.color;
+            color.a = 1f;
+            _sr.color = color;
+
+            animator.SetBool("isDieing", true);
+            Destroy(gameObject, 1f);
+        }
+        else
+        {
+            _damageFlashCoroutine = StartCoroutine(DamageFlash());//Делаем героя на время прозрачным если он не умер
+        }
+            
     }
 
     //Исцеление
@@ -118,6 +137,7 @@ public class MainHeroHealth : MonoBehaviour
         _sr.color = color;
 
         _damageFlashCoroutine = null;
+
     }
 
     //Отбрасывание героя во время получения урона

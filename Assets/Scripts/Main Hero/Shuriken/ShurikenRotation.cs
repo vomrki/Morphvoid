@@ -8,6 +8,7 @@ public class ShurikenRotation : MonoBehaviour
 
     private void Update()
     {
+        //Беспрерывно вращаем сюрикен (Анимация вращения)
         transform.Rotate(
             0f,
             0f,

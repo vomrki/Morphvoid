@@ -36,11 +36,14 @@ public class Shuriken : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        //Столкновение с препятствиями уровня
         if (_isShooting && other.gameObject.CompareTag("BG"))
         {
             _isShooting = false;
             Destroy(gameObject);
         }
+
+        //Столкновение с врагом
         else if (_isShooting && other.gameObject.CompareTag("Enemy"))
         {
             _isShooting = false;

@@ -19,12 +19,15 @@ public class MainHero : MonoBehaviour
     
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0)) //Если нажата ЛКМ
         {
+            //Находим позицию куда нажал игрок
             Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             shootTargetPosition = new Vector2(mouseWorldPos.x, mouseWorldPos.y);
+
             isShooting = true;
 
+            //Создаём сюрикен
             GameObject newShuriken = Instantiate(
                 shuriken,
                 transform.position,
@@ -33,7 +36,7 @@ public class MainHero : MonoBehaviour
 
             Shuriken shurikenScript = newShuriken.GetComponent<Shuriken>();
 
-            shurikenScript.SetTarget(shootTargetPosition);
+            shurikenScript.SetTarget(shootTargetPosition); //Передём позицию нажатой области сюрикену
         }
     }
 

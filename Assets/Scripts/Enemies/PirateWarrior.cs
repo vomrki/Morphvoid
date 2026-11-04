@@ -14,6 +14,7 @@ public class PirateWarrior : MonoBehaviour
 
     private void Update()
     {
+        //Разрушаем если здоровье = 0
         if (healthBar.Health() <= 0)
         {
             Destroy(gameObject);
@@ -22,6 +23,7 @@ public class PirateWarrior : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        //Если касается атаки героя
         if (other.gameObject.CompareTag("Attack"))
         {
             healthBar.TakeDamage(10);

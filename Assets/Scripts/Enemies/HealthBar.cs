@@ -7,6 +7,7 @@ public class HealthBar : MonoBehaviour
     private float _maxHealth = 100f;
     private float _currentHealth = 100f;
 
+    //Получение урона
     public void TakeDamage(float damage)
     {
         _currentHealth -= damage;
@@ -18,9 +19,11 @@ public class HealthBar : MonoBehaviour
             healthPercent,
             1f,
             1f
-        );
+        );//Уменьшение шкалы здоровья через его размер 
     }
 
+    //Возвращает здоровье
+    //Чтобы нельзя было изменять здоровье через другие скрипты
     public float Health()
     {
         return _currentHealth;

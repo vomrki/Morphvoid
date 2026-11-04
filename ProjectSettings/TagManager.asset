@@ -6,6 +6,9 @@ TagManager:
   tags:
   - BG
   - Main Hero
+  - Enemy
+  - Attack
+  - HealthBar
   layers:
   - Default
   - TransparentFX

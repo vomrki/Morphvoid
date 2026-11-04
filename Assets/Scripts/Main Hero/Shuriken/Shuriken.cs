@@ -41,6 +41,11 @@ public class Shuriken : MonoBehaviour
             _isShooting = false;
             Destroy(gameObject);
         }
+        else if (_isShooting && other.gameObject.CompareTag("Enemy"))
+        {
+            _isShooting = false;
+            Destroy(gameObject);
+        }
     }
 
 

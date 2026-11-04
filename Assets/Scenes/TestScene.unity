@@ -1382,6 +1382,8 @@ MonoBehaviour:
   - {fileID: 1883542450}
   _fullHeart: {fileID: -637082974, guid: f7b9beb3cf4f72e478c331bd1ca9eef7, type: 3}
   _halfHeart: {fileID: 1212699424, guid: f7b9beb3cf4f72e478c331bd1ca9eef7, type: 3}
+  _knockbackDistance: 0.5
+  _knockbackDuration: 0.15
 --- !u!1 &1283275576
 GameObject:
   m_ObjectHideFlags: 0
@@ -1813,6 +1815,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50441aca1bc4d9246be19221e0fb4057, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _knockbackDistance: 0.2
+  _knockbackDuration: 0.04
 --- !u!212 &1893462844
 SpriteRenderer:
   m_ObjectHideFlags: 0

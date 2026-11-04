@@ -7,15 +7,17 @@ public class PirateWarriorMove : MonoBehaviour
     private float _speed = 0.8f;
 
     private GameObject mh;
+    private PirateWarrior PirateWarrior;
     void Start()
     {
         mh = GameObject.FindGameObjectWithTag("Main Hero");
+        PirateWarrior = gameObject.GetComponent<PirateWarrior>();
     }
 
     
     void Update()
     {
-        if (mh != null)
+        if (mh != null && !PirateWarrior.IsKnockedBack)
         {
             transform.position = Vector2.MoveTowards(transform.position, mh.transform.position, _speed * Time.deltaTime);
         }

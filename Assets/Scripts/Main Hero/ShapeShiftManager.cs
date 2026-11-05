@@ -7,22 +7,28 @@ public class ShapeShiftManager : MonoBehaviour
     public GameObject MainHero;
     public GameObject SlimeHero;
 
+    public MainHeroHealth MainHeroHealth;
+    public SlimeHeroHealth SlimeHeroHealth;
+    
     void Update()
     {
-        if (PlayerPrefs.GetString("Current hero", "Main Hero") == "Main Hero")
+        if (MainHero != null && SlimeHero != null)
         {
-            MainHero.SetActive(true);
-            SlimeHero.SetActive(false);
-        }
-        else
-        {
-            MainHero.SetActive(false);
-            SlimeHero.SetActive(true);
-        }
+            if (PlayerPrefs.GetString("Current hero", "Main Hero") == "Main Hero")
+            {
+                MainHero.SetActive(true);
+                SlimeHero.SetActive(false);
+            }
+            else
+            {
+                MainHero.SetActive(false);
+                SlimeHero.SetActive(true);
+            }
 
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
-            ShapeShift();
+            if (Input.GetKeyDown(KeyCode.Q))
+            {
+                ShapeShift();
+            }
         }
     }
 
@@ -38,5 +44,16 @@ public class ShapeShiftManager : MonoBehaviour
             PlayerPrefs.SetString("Current hero", "Main Hero");
             MainHero.transform.position = new Vector2(SlimeHero.transform.position.x, SlimeHero.transform.position.y);
         }
+    }
+
+
+
+
+
+
+
+    private void OnEnable()
+    {
+        PlayerPrefs.SetInt("CurrentHealth", 100);
     }
 }

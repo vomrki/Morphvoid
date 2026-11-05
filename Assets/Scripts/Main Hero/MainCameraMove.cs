@@ -15,7 +15,11 @@ public class MainCameraMove : MonoBehaviour
 
     private void Update()
     {
-        _target = GameObject.FindGameObjectWithTag("Main Hero").transform;
+        if (_target != null)
+        {
+            _target = GameObject.FindGameObjectWithTag("Main Hero").transform;
+        }
+        
     }
 
     void LateUpdate()

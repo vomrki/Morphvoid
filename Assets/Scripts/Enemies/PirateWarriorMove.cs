@@ -22,10 +22,10 @@ public class PirateWarriorMove : MonoBehaviour
     void Update()
     {
         mh = GameObject.FindGameObjectWithTag("Main Hero");
-        _targetHero = mh.name;
         
         if(mh != null)
         {
+            _targetHero = mh.name;
             if (_targetHero == "Main Hero")
             {
                 _mainHeroHealth = mh.GetComponent<MainHeroHealth>();

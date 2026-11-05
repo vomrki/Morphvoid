@@ -2199,6 +2199,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MainHero: {fileID: 1234028621}
   SlimeHero: {fileID: 1552335446}
+  MainHeroHealth: {fileID: 1234028629}
+  SlimeHeroHealth: {fileID: 1552335454}
 --- !u!4 &981506496
 Transform:
   m_ObjectHideFlags: 0
@@ -2658,7 +2660,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!95 &1234028622
 Animator:
   serializedVersion: 5
@@ -2862,6 +2864,8 @@ MonoBehaviour:
   _halfHeart: {fileID: 1212699424, guid: f7b9beb3cf4f72e478c331bd1ca9eef7, type: 3}
   _knockbackDistance: 0.5
   _knockbackDuration: 0.15
+  CanTakeDamage: 0
+  NextDamageTime: 0
   IsDied: 0
 --- !u!1 &1283275576
 GameObject:
@@ -3279,7 +3283,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!95 &1552335449
 Animator:
   serializedVersion: 5
@@ -3406,6 +3410,8 @@ MonoBehaviour:
   _halfHeart: {fileID: 1212699424, guid: f7b9beb3cf4f72e478c331bd1ca9eef7, type: 3}
   _knockbackDistance: 0.5
   _knockbackDuration: 0.15
+  CanTakeDamage: 0
+  NextDamageTime: 0
   IsDied: 0
 --- !u!70 &1552335455
 CapsuleCollider2D:

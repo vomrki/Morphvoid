@@ -23,6 +23,9 @@ public class SlimeHeroHealth : MonoBehaviour
     private bool _isKnockedBack;
     public bool IsKnockedBack => _isKnockedBack;
 
+    public bool CanTakeDamage;
+    
+
     private int _currentHealth;
     private int _healthPerHeart;
     private float _nextDamageTime;
@@ -35,10 +38,12 @@ public class SlimeHeroHealth : MonoBehaviour
     {
         _sr = GetComponent<SpriteRenderer>();
 
-        _currentHealth = _maxHealth;
+        _currentHealth = PlayerPrefs.GetInt("CurrentHealth", _maxHealth);
         _healthPerHeart = _maxHealth / _hearts.Length;
 
         UpdateHealthBar();
+
+        CanTakeDamage = true;
     }
 
     private void OnCollisionStay2D(Collision2D collision)
@@ -58,7 +63,8 @@ public class SlimeHeroHealth : MonoBehaviour
     public void TakeDamage(int damage, Vector2 direction)
     {
         if (IsDied) return;
-        _currentHealth = Mathf.Max(_currentHealth - damage, 0);
+        if (!CanTakeDamage) return;
+        _currentHealth = Mathf.Max(PlayerPrefs.GetInt("CurrentHealth", _maxHealth) - damage, 0);
 
         UpdateHealthBar();
 
@@ -69,7 +75,7 @@ public class SlimeHeroHealth : MonoBehaviour
         }
 
 
-        if (_currentHealth == 0)
+        if (PlayerPrefs.GetInt("CurrentHealth", _maxHealth) == 0)
         {
             IsDied = true;
 
@@ -89,7 +95,7 @@ public class SlimeHeroHealth : MonoBehaviour
     //Исцеление
     public void Heal(int amount)
     {
-        _currentHealth = Mathf.Min(_currentHealth + amount, _maxHealth);
+        _currentHealth = Mathf.Min(PlayerPrefs.GetInt("CurrentHealth", _maxHealth) + amount, _maxHealth);
         UpdateHealthBar();
     }
 
@@ -118,25 +124,31 @@ public class SlimeHeroHealth : MonoBehaviour
                 _hearts[i].gameObject.SetActive(false);
             }
         }
+
+        PlayerPrefs.SetInt("CurrentHealth", _currentHealth);
     }
 
-    //Прозрачность во время получения урона
+    //Анимация после получения урона
     private IEnumerator DamageFlash()
     {
+        CanTakeDamage = false;
         Color color = _sr.color;
-        color.a = 0.5f;
+        color.b = 0.5f;
+        color.g = 0.5f;
         _sr.color = color;
 
-        yield return new WaitForSeconds(_damageCooldown);
+        yield return new WaitForSeconds(0.2f);
 
-        color.a = 1f;
+        color.b = 1f;
+        color.g = 1f;
         _sr.color = color;
+        CanTakeDamage = true;
 
         _damageFlashCoroutine = null;
 
     }
 
-    //Отбрасывание героя во время получения урона
+    //Отбрасывание героя после получения урона
     private IEnumerator Knockback(Vector2 direction)
     {
         _isKnockedBack = true;

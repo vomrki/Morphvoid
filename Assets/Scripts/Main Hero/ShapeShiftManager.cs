@@ -46,22 +46,29 @@ public class ShapeShiftManager : MonoBehaviour
 
     IEnumerator MainHeroToSlimeHero()
     {
-        MainHeroMove.IsShapeShifting = true;
-        yield return new WaitForSeconds(0.66f);
-        MainHeroMove.IsShapeShifting = false;
+        if (MainHero != null && SlimeHero != null)
+        {
+            MainHeroMove.IsShapeShifting = true;
+            yield return new WaitForSeconds(0.66f);
+            MainHeroMove.IsShapeShifting = false;
 
-        PlayerPrefs.SetString("Current hero", "Slime Hero");
-        SlimeHero.transform.position = new Vector2(MainHero.transform.position.x, MainHero.transform.position.y);
+            PlayerPrefs.SetString("Current hero", "Slime Hero");
+            SlimeHero.transform.position = new Vector2(MainHero.transform.position.x, MainHero.transform.position.y);
+        }
+            
     }
 
     IEnumerator SlimeHeroToMainHero()
     {
-        SlimeHeroMove.IsShapeShifting = true;
-        yield return new WaitForSeconds(0.66f);
-        SlimeHeroMove.IsShapeShifting = false;
+        if (MainHero != null && SlimeHero != null)
+        {
+            SlimeHeroMove.IsShapeShifting = true;
+            yield return new WaitForSeconds(0.66f);
+            SlimeHeroMove.IsShapeShifting = false;
 
-        PlayerPrefs.SetString("Current hero", "Main Hero");
-        MainHero.transform.position = new Vector2(SlimeHero.transform.position.x, SlimeHero.transform.position.y);
+            PlayerPrefs.SetString("Current hero", "Main Hero");
+            MainHero.transform.position = new Vector2(SlimeHero.transform.position.x, SlimeHero.transform.position.y);
+        }
     }
 
 

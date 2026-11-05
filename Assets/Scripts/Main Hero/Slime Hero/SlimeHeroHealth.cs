@@ -30,6 +30,7 @@ public class SlimeHeroHealth : MonoBehaviour
     private int _healthPerHeart;
     private float _nextDamageTime;
     private SpriteRenderer _sr;
+    private Animator _animator;
     private Coroutine _damageFlashCoroutine;
 
     public bool IsDied = false;
@@ -37,11 +38,13 @@ public class SlimeHeroHealth : MonoBehaviour
     private void Start()
     {
         _sr = GetComponent<SpriteRenderer>();
+        _animator = GetComponent<Animator>();
 
         _currentHealth = PlayerPrefs.GetInt("CurrentHealth", _maxHealth);
         _healthPerHeart = _maxHealth / _hearts.Length;
 
         UpdateHealthBar();
+        _animator.SetBool("isDieing", false);
 
         CanTakeDamage = true;
     }
@@ -83,6 +86,7 @@ public class SlimeHeroHealth : MonoBehaviour
             color.a = 1f;
             _sr.color = color;
 
+            _animator.SetBool("isDieing", true);
             Destroy(gameObject, 1f);
         }
         else

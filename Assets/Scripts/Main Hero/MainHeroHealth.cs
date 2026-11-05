@@ -31,19 +31,19 @@ public class MainHeroHealth : MonoBehaviour
     private float _nextDamageTime;
     private SpriteRenderer _sr;
     private Coroutine _damageFlashCoroutine;
-    private Animator animator;
+    private Animator _animator;
 
     public bool IsDied = false;
 
     private void Start()
     {
         _sr = GetComponent<SpriteRenderer>();
-        animator = GetComponent<Animator>();
+        _animator = GetComponent<Animator>();
 
         _currentHealth =  PlayerPrefs.GetInt("CurrentHealth", _maxHealth);
         _healthPerHeart = _maxHealth / _hearts.Length;
 
-        animator.SetBool("isDieing", false);
+        _animator.SetBool("isDieing", false);
         CanTakeDamage = true;
         UpdateHealthBar();
     }
@@ -85,7 +85,7 @@ public class MainHeroHealth : MonoBehaviour
             color.a = 1f;
             _sr.color = color;
 
-            animator.SetBool("isDieing", true);
+            _animator.SetBool("isDieing", true);
             Destroy(gameObject, 1f);
         }
         else

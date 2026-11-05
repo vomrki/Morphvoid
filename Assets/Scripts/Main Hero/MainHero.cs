@@ -12,9 +12,15 @@ public class MainHero : MonoBehaviour
 
     private float _shurikenDelay = 0.3f;
     private bool _canAttack = true;
+
+    private MainHeroHealth _health;
+    private void Start()
+    {
+        _health = gameObject.GetComponent<MainHeroHealth>();
+    }
     void Update()
     {
-        if (Input.GetMouseButtonDown(0) && _canAttack) //Если нажата ЛКМ
+        if (Input.GetMouseButtonDown(0) && _canAttack && !_health.IsDied) //Если нажата ЛКМ
         {
             //Находим позицию куда нажал игрок
             Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);

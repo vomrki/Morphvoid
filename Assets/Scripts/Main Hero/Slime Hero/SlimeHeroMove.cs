@@ -12,14 +12,14 @@ public class SlimeHeroMove : MonoBehaviour
     public bool IsShapeShifting = false;
 
     private SlimeHeroHealth _health;
-    private Animator animator;
+    private Animator _animator;
     void Start()
     {
         _health = GetComponent<SlimeHeroHealth>();
-        animator = GetComponent<Animator>();
+        _animator = GetComponent<Animator>();
 
 
-        animator.SetBool("isShapeShifting", IsShapeShifting);
+        _animator.SetBool("isShapeShifting", IsShapeShifting);
     }
 
     void Update()
@@ -27,7 +27,7 @@ public class SlimeHeroMove : MonoBehaviour
         _v = Input.GetAxisRaw("Vertical");
         _h = Input.GetAxisRaw("Horizontal");
 
-        animator.SetBool("isShapeShifting", IsShapeShifting);
+        _animator.SetBool("isShapeShifting", IsShapeShifting);
 
         Move();
         WhichSideToRotate();
@@ -37,6 +37,8 @@ public class SlimeHeroMove : MonoBehaviour
     private void Move()
     {
         if (_health.IsKnockedBack)
+            return;
+        if (_health.IsDied)
             return;
 
         if (_h != 0 || _v != 0)

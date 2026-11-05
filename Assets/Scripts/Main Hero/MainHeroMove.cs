@@ -38,6 +38,8 @@ public class MainHeroMove : MonoBehaviour
     {
         if (_health.IsKnockedBack)
             return;
+        if (_health.IsDied)
+            return;
 
         if (_h != 0 || _v != 0)
         {

@@ -2823,7 +2823,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!114 &1234028628
 MonoBehaviour:
@@ -3473,7 +3473,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!1 &1578054026
 GameObject:
@@ -4613,7 +4613,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.7496458}
+  m_Offset: {x: 0, y: -0.8646306}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -4624,7 +4624,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 2.18, y: 0.1507085}
+  m_Size: {x: 2.18, y: 0.38067794}
   m_EdgeRadius: 0
 --- !u!61 &2025568036
 BoxCollider2D:
@@ -4658,7 +4658,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.71799797}
+  m_Offset: {x: 0, y: 0.82505274}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -4669,7 +4669,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 2.18, y: 0.18424141}
+  m_Size: {x: 2.18, y: 0.39835095}
   m_EdgeRadius: 0
 --- !u!61 &2025568037
 BoxCollider2D:
@@ -4703,7 +4703,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 1.02681, y: 0}
+  m_Offset: {x: 1.1437773, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -4714,7 +4714,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.12637979, y: 1.65}
+  m_Size: {x: 0.36031443, y: 1.65}
   m_EdgeRadius: 0
 --- !u!61 &2025568038
 BoxCollider2D:
@@ -4748,7 +4748,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -1.0305859, y: 0}
+  m_Offset: {x: -1.1356583, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -4759,7 +4759,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.14891315, y: 1.65}
+  m_Size: {x: 0.35905802, y: 1.65}
   m_EdgeRadius: 0
 --- !u!61 &2025568039
 BoxCollider2D:

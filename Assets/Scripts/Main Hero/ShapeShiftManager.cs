@@ -1,0 +1,42 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ShapeShiftManager : MonoBehaviour
+{
+    public GameObject MainHero;
+    public GameObject SlimeHero;
+
+    void Update()
+    {
+        if (PlayerPrefs.GetString("Current hero", "Main Hero") == "Main Hero")
+        {
+            MainHero.SetActive(true);
+            SlimeHero.SetActive(false);
+        }
+        else
+        {
+            MainHero.SetActive(false);
+            SlimeHero.SetActive(true);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            ShapeShift();
+        }
+    }
+
+    private void ShapeShift()
+    {
+        if (PlayerPrefs.GetString("Current hero", "Main Hero") == "Main Hero")
+        {
+            PlayerPrefs.SetString("Current hero", "Slime Hero");
+            SlimeHero.transform.position = new Vector2(MainHero.transform.position.x, MainHero.transform.position.y);
+        }
+        else
+        {
+            PlayerPrefs.SetString("Current hero", "Main Hero");
+            MainHero.transform.position = new Vector2(SlimeHero.transform.position.x, SlimeHero.transform.position.y);
+        }
+    }
+}

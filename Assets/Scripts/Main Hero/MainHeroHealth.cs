@@ -37,7 +37,7 @@ public class MainHeroHealth : MonoBehaviour
         _sr = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
 
-        _currentHealth = _maxHealth; // ¬ начале игры всегда полное здоровье
+        _currentHealth = _maxHealth;
         _healthPerHeart = _maxHealth / _hearts.Length;
 
         animator.SetBool("isDieing", false);

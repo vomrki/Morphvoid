@@ -2,24 +2,34 @@ using UnityEngine;
 
 public class MainCameraMove : MonoBehaviour
 {
-    [SerializeField] private Transform target;
+    private Transform _target;
     [SerializeField] private float smoothSpeed = 5f;
 
     private Vector3 offset;
 
     void Start()
     {
-        offset = transform.position - target.position;
+        _target = GameObject.FindGameObjectWithTag("Main Hero").transform;
+        offset = transform.position - _target.position;
+    }
+
+    private void Update()
+    {
+        _target = GameObject.FindGameObjectWithTag("Main Hero").transform;
     }
 
     void LateUpdate()
     {
-        Vector3 targetPosition = target.position + offset;
+        if (_target != null)
+        {
+            Vector3 targetPosition = _target.position + offset;
 
-        transform.position = Vector3.Lerp(
-            transform.position,
-            targetPosition,
-            smoothSpeed * Time.deltaTime
-        );
+            transform.position = Vector3.Lerp(
+                transform.position,
+                targetPosition,
+                smoothSpeed * Time.deltaTime
+            );
+        }
+        
     }
 }

@@ -8,7 +8,7 @@ public class MainHero : MonoBehaviour
     public bool IsShooting = false;
     public Vector2 ShootTargetPosition;
 
-    private GameObject shuriken;
+    public GameObject Shuriken;
 
     private float _shurikenDelay = 0.3f;
     private bool _canAttack = true;
@@ -24,7 +24,7 @@ public class MainHero : MonoBehaviour
 
             //Создаём сюрикен
             GameObject newShuriken = Instantiate(
-                shuriken,
+                Shuriken,
                 transform.position,
                 Quaternion.identity
                 );

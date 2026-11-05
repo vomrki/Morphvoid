@@ -7,7 +7,7 @@ public class MainHeroMove : MonoBehaviour
     private float _v;
     private float _h;
 
-    private float _speed = 5f;
+    private float _speed = 4f;
 
     private Animator animator;
     private MainHeroHealth _health;

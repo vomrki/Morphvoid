@@ -7,23 +7,41 @@ public class PirateWarriorMove : MonoBehaviour
     private float _speed = 0.8f;
 
     private GameObject mh;
-    private MainHeroHealth mainHeroHealth;
+    private MainHeroHealth _mainHeroHealth;
+    private SlimeHeroHealth _slimeHeroHealth;
 
     private PirateWarrior PirateWarrior;
+
+    private string _targetHero;
     void Start()
     {
-        mh = GameObject.FindGameObjectWithTag("Main Hero");
-        mainHeroHealth = mh.GetComponent<MainHeroHealth>();
-
         PirateWarrior = gameObject.GetComponent<PirateWarrior>();
     }
 
     
     void Update()
     {
-        if (mh != null && !PirateWarrior.IsKnockedBack && !PirateWarrior.IsDied && !mainHeroHealth.IsDied)
+        mh = GameObject.FindGameObjectWithTag("Main Hero");
+        _targetHero = mh.name;
+        
+        if(mh != null)
         {
-            transform.position = Vector2.MoveTowards(transform.position, mh.transform.position, _speed * Time.deltaTime);
+            if (_targetHero == "Main Hero")
+            {
+                _mainHeroHealth = mh.GetComponent<MainHeroHealth>();
+                if (!PirateWarrior.IsKnockedBack && !PirateWarrior.IsDied && !_mainHeroHealth.IsDied)
+                {
+                    transform.position = Vector2.MoveTowards(transform.position, mh.transform.position, _speed * Time.deltaTime);
+                }
+            }
+            else
+            {
+                _slimeHeroHealth = mh.GetComponent<SlimeHeroHealth>();
+                if (!PirateWarrior.IsKnockedBack && !PirateWarrior.IsDied && !_slimeHeroHealth.IsDied)
+                {
+                    transform.position = Vector2.MoveTowards(transform.position, mh.transform.position, _speed * Time.deltaTime);
+                }
+            }
         }
 
         if (mh != null)

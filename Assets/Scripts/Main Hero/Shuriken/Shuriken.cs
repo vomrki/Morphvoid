@@ -37,7 +37,7 @@ public class Shuriken : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         //Столкновение с препятствиями уровня
-        if (_isShooting && other.gameObject.CompareTag("BG"))
+        if (_isShooting && other.gameObject.CompareTag("Level"))
         {
             _isShooting = false;
             Destroy(gameObject);

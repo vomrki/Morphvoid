@@ -21,7 +21,7 @@ public class PirateWarriorMove : MonoBehaviour
     
     void Update()
     {
-        if (mh != null && !PirateWarrior.IsKnockedBack && !PirateWarrior.isDied && !mainHeroHealth._isDied)
+        if (mh != null && !PirateWarrior.IsKnockedBack && !PirateWarrior.IsDied && !mainHeroHealth.IsDied)
         {
             transform.position = Vector2.MoveTowards(transform.position, mh.transform.position, _speed * Time.deltaTime);
         }

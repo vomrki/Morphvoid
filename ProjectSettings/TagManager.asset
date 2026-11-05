@@ -9,6 +9,7 @@ TagManager:
   - Enemy
   - Attack
   - HealthBar
+  - Level
   layers:
   - Default
   - TransparentFX

@@ -5,10 +5,10 @@ using UnityEngine;
 
 public class MainHero : MonoBehaviour
 {
-    public bool isShooting = false;
-    public Vector2 shootTargetPosition;
+    public bool IsShooting = false;
+    public Vector2 ShootTargetPosition;
 
-    public GameObject shuriken;
+    private GameObject shuriken;
 
     private float _shurikenDelay = 0.3f;
     private bool _canAttack = true;
@@ -18,9 +18,9 @@ public class MainHero : MonoBehaviour
         {
             //Находим позицию куда нажал игрок
             Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            shootTargetPosition = new Vector2(mouseWorldPos.x, mouseWorldPos.y);
+            ShootTargetPosition = new Vector2(mouseWorldPos.x, mouseWorldPos.y);
 
-            isShooting = true;
+            IsShooting = true;
 
             //Создаём сюрикен
             GameObject newShuriken = Instantiate(
@@ -31,7 +31,7 @@ public class MainHero : MonoBehaviour
 
             Shuriken shurikenScript = newShuriken.GetComponent<Shuriken>();
 
-            shurikenScript.SetTarget(shootTargetPosition); //Передём позицию нажатой области сюрикену
+            shurikenScript.SetTarget(ShootTargetPosition); //Передём позицию нажатой области сюрикену
             StartCoroutine(ShurikenAttack());
         }
     }

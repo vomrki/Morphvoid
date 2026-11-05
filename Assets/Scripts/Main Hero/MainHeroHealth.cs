@@ -28,9 +28,9 @@ public class MainHeroHealth : MonoBehaviour
     private float _nextDamageTime;
     private SpriteRenderer _sr;
     private Coroutine _damageFlashCoroutine;
-    public Animator animator;
+    private Animator animator;
 
-    public bool _isDied = false;
+    public bool IsDied = false;
 
     private void Start()
     {
@@ -60,7 +60,7 @@ public class MainHeroHealth : MonoBehaviour
     //Получение урона
     public void TakeDamage(int damage, Vector2 direction)
     {
-        if (_isDied) return;
+        if (IsDied) return;
         _currentHealth = Mathf.Max(_currentHealth - damage, 0);
 
         UpdateHealthBar();
@@ -74,7 +74,7 @@ public class MainHeroHealth : MonoBehaviour
 
         if (_currentHealth == 0)
         {
-            _isDied = true;
+            IsDied = true;
 
             Color color = _sr.color;
             color.a = 1f;

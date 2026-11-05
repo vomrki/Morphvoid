@@ -9,7 +9,7 @@ public class MainHeroMove : MonoBehaviour
 
     private float _speed = 5f;
 
-    public Animator animator;
+    private Animator animator;
     private MainHeroHealth _health;
     void Start()
     {

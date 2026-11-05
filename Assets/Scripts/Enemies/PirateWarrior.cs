@@ -17,12 +17,12 @@ public class PirateWarrior : MonoBehaviour
     private bool _isKnockedBack;
     public bool IsKnockedBack => _isKnockedBack;
 
-    public bool isDied = false;
+    public bool IsDied = false;
     void Start()
     {
         _animator = GetComponent<Animator>();
         _animator.SetBool("isDieing", false);
-        isDied = false;
+        IsDied = false;
 
         _sr = GetComponent<SpriteRenderer>();
         hb = GameObject.FindGameObjectWithTag("HealthBar");
@@ -35,7 +35,7 @@ public class PirateWarrior : MonoBehaviour
         if (healthBar.Health() <= 0)
         {
             _animator.SetBool("isDieing", true);
-            isDied = true;
+            IsDied = true;
             Destroy(gameObject, 0.84f);
         }
     }

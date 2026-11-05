@@ -2199,8 +2199,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MainHero: {fileID: 1234028621}
   SlimeHero: {fileID: 1552335446}
-  MainHeroHealth: {fileID: 1234028629}
-  SlimeHeroHealth: {fileID: 1552335454}
+  MainHeroMove: {fileID: 1234028625}
+  SlimeHeroMove: {fileID: 1552335453}
 --- !u!4 &981506496
 Transform:
   m_ObjectHideFlags: 0
@@ -2762,6 +2762,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8bca64a320fbad4eaa5188583d5966e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsShapeShifting: 0
 --- !u!70 &1234028626
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -2865,7 +2866,6 @@ MonoBehaviour:
   _knockbackDistance: 0.5
   _knockbackDuration: 0.15
   CanTakeDamage: 0
-  NextDamageTime: 0
   IsDied: 0
 --- !u!1 &1283275576
 GameObject:
@@ -3283,7 +3283,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!95 &1552335449
 Animator:
   serializedVersion: 5
@@ -3385,6 +3385,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c74f63b999ba8c04cbf054438b25720b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsShapeShifting: 0
 --- !u!114 &1552335454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3411,7 +3412,6 @@ MonoBehaviour:
   _knockbackDistance: 0.5
   _knockbackDuration: 0.15
   CanTakeDamage: 0
-  NextDamageTime: 0
   IsDied: 0
 --- !u!70 &1552335455
 CapsuleCollider2D:
@@ -5011,8 +5011,8 @@ MonoBehaviour:
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
-  m_PointLightInnerRadius: 0.66269463
-  m_PointLightOuterRadius: 1.87
+  m_PointLightInnerRadius: 0.38
+  m_PointLightOuterRadius: 1.34
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1

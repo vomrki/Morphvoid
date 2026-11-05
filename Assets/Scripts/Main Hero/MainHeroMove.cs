@@ -9,6 +9,8 @@ public class MainHeroMove : MonoBehaviour
 
     private float _speed = 4f;
 
+    public bool IsShapeShifting = false;
+
     private Animator animator;
     private MainHeroHealth _health;
     void Start()
@@ -17,12 +19,15 @@ public class MainHeroMove : MonoBehaviour
         _health = GetComponent<MainHeroHealth>();
 
         animator.SetBool("isRunning", false); //Изначально персонаж не бегает
+        animator.SetBool("isShapeShifting", IsShapeShifting);
     }
 
     void Update()
     {
         _v = Input.GetAxisRaw("Vertical");
         _h = Input.GetAxisRaw("Horizontal");
+
+        animator.SetBool("isShapeShifting", IsShapeShifting);
 
         Move();
         WhichSideToRotate();

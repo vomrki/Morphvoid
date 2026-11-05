@@ -7,8 +7,8 @@ public class ShapeShiftManager : MonoBehaviour
     public GameObject MainHero;
     public GameObject SlimeHero;
 
-    public MainHeroHealth MainHeroHealth;
-    public SlimeHeroHealth SlimeHeroHealth;
+    public MainHeroMove MainHeroMove;
+    public SlimeHeroMove SlimeHeroMove;
     
     void Update()
     {
@@ -36,17 +36,33 @@ public class ShapeShiftManager : MonoBehaviour
     {
         if (PlayerPrefs.GetString("Current hero", "Main Hero") == "Main Hero")
         {
-            PlayerPrefs.SetString("Current hero", "Slime Hero");
-            SlimeHero.transform.position = new Vector2(MainHero.transform.position.x, MainHero.transform.position.y);
+            StartCoroutine(MainHeroToSlimeHero());
         }
         else
         {
-            PlayerPrefs.SetString("Current hero", "Main Hero");
-            MainHero.transform.position = new Vector2(SlimeHero.transform.position.x, SlimeHero.transform.position.y);
+            StartCoroutine(SlimeHeroToMainHero());
         }
     }
 
+    IEnumerator MainHeroToSlimeHero()
+    {
+        MainHeroMove.IsShapeShifting = true;
+        yield return new WaitForSeconds(0.66f);
+        MainHeroMove.IsShapeShifting = false;
 
+        PlayerPrefs.SetString("Current hero", "Slime Hero");
+        SlimeHero.transform.position = new Vector2(MainHero.transform.position.x, MainHero.transform.position.y);
+    }
+
+    IEnumerator SlimeHeroToMainHero()
+    {
+        SlimeHeroMove.IsShapeShifting = true;
+        yield return new WaitForSeconds(0.66f);
+        SlimeHeroMove.IsShapeShifting = false;
+
+        PlayerPrefs.SetString("Current hero", "Main Hero");
+        MainHero.transform.position = new Vector2(SlimeHero.transform.position.x, SlimeHero.transform.position.y);
+    }
 
 
 

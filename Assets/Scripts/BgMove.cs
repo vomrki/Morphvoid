@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class BgMove : MonoBehaviour
 {
-    private float _speed = 4f;
+    private float _speed = 1.9f;
     private float _posx;
     
     void Update()

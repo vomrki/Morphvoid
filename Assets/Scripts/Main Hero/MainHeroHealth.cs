@@ -76,14 +76,10 @@ public class MainHeroHealth : MonoBehaviour
             StopCoroutine(_damageFlashCoroutine);
         }
 
-
+        //Если после получения урона здоровье равняется или меньше 0 то конец игры
         if (PlayerPrefs.GetInt("CurrentHealth", _maxHealth) == 0)
         {
             IsDied = true;
-
-            Color color = _sr.color;
-            color.a = 1f;
-            _sr.color = color;
 
             _animator.SetBool("isDieing", true);
             Destroy(gameObject, 1f);
@@ -137,7 +133,7 @@ public class MainHeroHealth : MonoBehaviour
         CanTakeDamage = false;
         Color color = _sr.color;
         color.b = 0.5f;
-        color.g = 0.5f;
+        color.g = 0.5f;//Красный цвет
         _sr.color = color;
 
         yield return new WaitForSeconds(0.2f);

@@ -4,8 +4,13 @@ public class HealthBar : MonoBehaviour
 {
     [SerializeField] private Transform _bar;
 
-    private float _maxHealth = 100f;
-    private float _currentHealth = 100f;
+    public float _maxHealth;
+    private float _currentHealth;
+
+    private void Start()
+    {
+        _currentHealth = _maxHealth;
+    }
 
     //Получение урона
     public void TakeDamage(float damage)

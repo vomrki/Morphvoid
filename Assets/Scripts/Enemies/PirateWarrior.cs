@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PirateWarrior : MonoBehaviour
 {
-    private GameObject hb;
+    public GameObject HB;
     private HealthBar healthBar;
     private SpriteRenderer _sr;
     private Animator _animator;
@@ -25,8 +25,7 @@ public class PirateWarrior : MonoBehaviour
         IsDied = false;
 
         _sr = GetComponent<SpriteRenderer>();
-        hb = GameObject.FindGameObjectWithTag("HealthBar");
-        healthBar = hb.GetComponent<HealthBar>();
+        healthBar = HB.GetComponent<HealthBar>();
     }
 
     private void Update()

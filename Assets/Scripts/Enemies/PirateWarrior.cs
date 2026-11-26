@@ -39,12 +39,12 @@ public class PirateWarrior : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    /*private void OnCollisionEnter2D(Collision2D collision)
     {
         //Если касается атаки врага
-        if (other.gameObject.CompareTag("Attack"))
+        if (collision.gameObject.CompareTag("Attack"))
         {
-            Vector2 direction = (transform.position - other.transform.position).normalized;
+            Vector2 direction = (transform.position - collision.transform.position).normalized;
 
             healthBar.TakeDamage(10);
             StartCoroutine(Knockback(direction));//Отбрасываем врага
@@ -55,6 +55,28 @@ public class PirateWarrior : MonoBehaviour
 
             _damageFlashCoroutine = StartCoroutine(DamageFlash());//Делаем героя на время прозрачным
         }
+
+        Debug.Log(collision.gameObject.name);
+    }*/
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        //Если касается атаки врага
+        if (collision.gameObject.CompareTag("Attack"))
+        {
+            Vector2 direction = (transform.position - collision.transform.position).normalized;
+
+            healthBar.TakeDamage(10);
+            StartCoroutine(Knockback(direction));//Отбрасываем врага
+            if (_damageFlashCoroutine != null)
+            {
+                StopCoroutine(_damageFlashCoroutine);
+            }
+
+            _damageFlashCoroutine = StartCoroutine(DamageFlash());//Делаем героя на время прозрачным
+        }
+
+        Debug.Log(collision.gameObject.name);
     }
 
     //Отбрасывание врага во время получения урона

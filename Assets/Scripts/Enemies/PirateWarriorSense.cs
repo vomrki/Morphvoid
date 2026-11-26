@@ -13,8 +13,12 @@ public class PirateWarriorSense : MonoBehaviour
         _pirateWarriorMove = PirateWarrior.GetComponent<PirateWarriorMove>();
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        _pirateWarriorMove.CanAttack = true;
+        if(other.gameObject.CompareTag("Main Hero"))
+        {
+            _pirateWarriorMove.CanAttack = true;
+        }
+        
     }
 }

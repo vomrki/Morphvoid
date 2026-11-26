@@ -18,6 +18,8 @@ public class PirateWarriorMove : MonoBehaviour
     void Start()
     {
         PirateWarrior = gameObject.GetComponent<PirateWarrior>();
+
+        CanAttack = false;
     }
 
     
@@ -50,7 +52,6 @@ public class PirateWarriorMove : MonoBehaviour
         {
             WhichSideToRotate();
         }
-        
     }
 
     //Смотреть вправо или влево?

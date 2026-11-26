@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6302676469890625708}
   - component: {fileID: 4884097965718586976}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Light 2D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92,7 +92,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5271128919034619161}
   - component: {fileID: 4325831182490987188}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -140,7 +140,7 @@ GameObject:
   - component: {fileID: 8557942787939993590}
   - component: {fileID: 6219579002236204643}
   - component: {fileID: 3253329319545494149}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Shuriken
   m_TagString: Attack
   m_Icon: {fileID: 0}
@@ -236,7 +236,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
 --- !u!1 &8789079016748052186
 GameObject:
@@ -248,7 +248,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5461770442223241197}
   - component: {fileID: 4368489420193605900}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Shuriken
   m_TagString: Untagged
   m_Icon: {fileID: 0}

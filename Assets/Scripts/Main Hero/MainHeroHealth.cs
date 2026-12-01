@@ -1,6 +1,7 @@
-using UnityEngine;
-using UnityEngine.UI;
 using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MainHeroHealth : MonoBehaviour
 {
@@ -77,12 +78,13 @@ public class MainHeroHealth : MonoBehaviour
         }
 
         //Если после получения урона здоровье равняется или меньше 0 то конец игры
-        if (PlayerPrefs.GetInt("CurrentHealth", _maxHealth) == 0)
+        if (PlayerPrefs.GetInt("CurrentHealth", _maxHealth) <= 0)
         {
             IsDied = true;
 
             _animator.SetBool("isDieing", true);
-            Destroy(gameObject, 1f);
+
+            StartCoroutine(RestartScene());
         }
         else
         {
@@ -173,5 +175,22 @@ public class MainHeroHealth : MonoBehaviour
         transform.position = targetPosition;
 
         _isKnockedBack = false;
+    }
+
+    private IEnumerator RestartScene()
+    {
+        Debug.Log("Перезапуск начался");
+
+        yield return new WaitForSecondsRealtime(1f);
+
+        Debug.Log("Ожидание завершено");
+
+        Time.timeScale = 1f;
+
+        Scene activeScene = SceneManager.GetActiveScene();
+
+        Debug.Log("Загружаем сцену: " + activeScene.name);
+
+        SceneManager.LoadScene(activeScene.buildIndex);
     }
 }

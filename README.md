@@ -31,7 +31,7 @@ Download the game from the [Releases](../../releases) section.
 
 Created by **Vyrel**.
 
-- GitHub: [@Vyrel](https://github.com/Vyrel)
+- GitHub: [@Vyrel](https://github.com/vomrki)
 
 ## 📄 License
 
